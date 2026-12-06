@@ -71,13 +71,12 @@ onMounted(() => projectsStore.fetchProjects())
 
 <template>
   <PublicLayout>
-    <section class="py-6 px-4 sm:px-6 dark:bg-slate-950 bg-[#0B2B26]">
-      <div class="mx-auto">
+    <section class="flex h-[calc(100vh-4rem)] min-h-0 flex-col overflow-hidden
+                    py-6 px-4 sm:px-6 dark:bg-slate-950 bg-[#0B2B26]">
 
         <!-- Header: left-aligned so it lines up with the sidebar and grid below -->
-         <header class="mb-6 lg:mb-10 max-w-2xl">
-          <h1 class="font-display text-3xl font-bold mb-3
-                     dark:text-white text-[#00F0A0]">
+         <header class="mb-5 text-center shrink-0">
+          <h1 class="text-3xl font-bold mb-2 dark:text-white text-[#00F0A0]">
             Projects
           </h1>
           <p class="dark:text-slate-400 text-[#B2DFDB]">
@@ -86,17 +85,17 @@ onMounted(() => projectsStore.fetchProjects())
          </header>
 
 
-          <div class="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
+          <div class="grid min-h-0 min-w-0 flex-1 gap-5 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
             <!-- Filter card -->
             <!-- lg:top-24 clears the site navbar; adjust to match its height. -->
-             <aside arial-label="Project filters" class="lg:sticky lg:top-24 lg:self-start">
-              <div class="rounded-2xl border p-2 lg:p-3 dark:bg-slate-900 dark:border-slate-800 bg-[#0F362F] border-[#1A4A42]">
+             <aside class="min-w-0">
+              <div class="min-w-0 rounded-2xl border p-2 lg:p-3 dark:bg-slate-900 dark:border-slate-800 bg-[#0F362F] border-[#1A4A42]">
                 <p class="hidden lg:block px-3 pt-1 pb-2 text-sm font-medium dark:text-slate-400 text-[#B2DFDB]">
                   Browse by category
                 </p>
 
                 <!-- Mobile: horizontal scroller. Desktop: vertical list -->
-                 <ul class="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible [scrollbar-none] [&::-webkit-scrollbar]:hidden">
+                 <ul class="flex w-full min-w-0 gap-1 overflow-x-auto lg:flex-col lg:overflow-visible [scrollbar-none] [&::-webkit-scrollbar]:hidden">
 
                   <li v-for="cat in categories" :key="cat.key" class="shrink-0 lg:shrink">
                     <button
@@ -127,52 +126,51 @@ onMounted(() => projectsStore.fetchProjects())
              </aside>
 
              <!-- Display results -->
-              <div>
+              <section
+                arial-label="Project results"
+                class="flex min-h-0 min-w-0 flex-col">
                 <!-- Announces filter changes to screen readers -->
-                 <p class="mb-4 min-h-4 text-sm dark:text-slate-400 text-[#B2DFDB]" aria-live="polite">
+                 <p class="mb-4 shrink-0 min-h-4 text-sm dark:text-slate-400 text-[#B2DFDB]" aria-live="polite">
                   <template v-if="!projectsStore.loading && !projectsStore.error">
                     Showing {{ filtered.length }} {{ filtered.length === 1 ? 'project' : 'projects' }}
                     <template v-if="activeFilter !== All">in {{ activeLabel }}</template>
                   </template>
                  </p>
-
-                 <!-- Error (only shows if store exposes `error`) -->
-                  <div v-if="projectsStore.error" role="alert"
-                    class="rounded-2xl border border-red-400/40 bg-red-500/10 p-6 text-sm text-red-200">
-                    Projects could not be loaded. Check your connection and refresh the page.
-                  </div>
-
-                <!-- Loading: skeletons keep the layout from jumping -->
-                 <div v-else-if="projectsStore.loading"
-                    class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                    <div v-for="n in 6" :key="n"
-                      class="h-72 animate-pulse rounded-2xl dark:bg-slate-900 bg-[#0F362F]" />
-                  </div>
-
-                <!-- Empty state -->
-                 <div v-else-if="filtered.length === 0"
-                    class="rounded-2xl border border-dashed p-10 text-center dark:border-slate-700 border-[#1A4A42]">
-                    <p class="font-medium dark:text-white text-[#00F0A0]">No projects here yet</p>
-                    <p class="mt-1 text-sm dark:text-slate-400 text-[#B2DFDB]">Try another category, or view all projects</p>
-                    <button type="button" @click="activeFilter = All"
-                      class="mt-4 rounded-xl px-4 py-2 text-sm font-medium transition-colors
-                             dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:text-white
-                             bg-[#00F0A0] hover:bg-[#33F5B5] text-[#0B2B26]">
-                        Show All Projects
-                    </button>
-                  </div>
-
-              <!-- Grid: Three columns only from xl, because sidebar takes up space -->
-               <div v-else class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                <ProjectCard
-                  v-for="project in filtered"
-                  :key="project.id"
-                  :project="project"
-                />
-               </div>
-              </div>
+                 <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2">
+                    <!-- Error (only shows if store exposes `error`) -->
+                    <div v-if="projectsStore.error" role="alert"
+                      class="rounded-2xl border border-red-400/40 bg-red-500/10 p-6 text-sm text-red-200">
+                      Projects could not be loaded. Check your connection and refresh the page.
+                    </div>
+                    <!-- Loading: skeletons keep the layout from jumping -->
+                    <div v-else-if="projectsStore.loading"
+                        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <div v-for="n in 6" :key="n"
+                          class="h-72 animate-pulse rounded-2xl dark:bg-slate-900 bg-[#0F362F]" />
+                      </div>
+                    <!-- Empty state -->
+                    <div v-else-if="filtered.length === 0"
+                        class="rounded-2xl border border-dashed p-10 text-center dark:border-slate-700 border-[#1A4A42]">
+                        <p class="font-medium dark:text-white text-[#00F0A0]">No projects here yet</p>
+                        <p class="mt-1 text-sm dark:text-slate-400 text-[#B2DFDB]">Try another category, or view all projects</p>
+                        <button type="button" @click="activeFilter = All"
+                          class="mt-4 rounded-xl px-4 py-2 text-sm font-medium transition-colors
+                                dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:text-white
+                                bg-[#00F0A0] hover:bg-[#33F5B5] text-[#0B2B26]">
+                            Show All Projects
+                        </button>
+                      </div>
+                    <!-- Grid: Three columns only from xl, because sidebar takes up space -->
+                    <div v-else class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                      <ProjectCard
+                        v-for="project in filtered"
+                        :key="project.id"
+                        :project="project"
+                      />
+                    </div>
+                 </div>
+              </section>
           </div>
-      </div>
     </section>
   </PublicLayout>
 </template>

@@ -7,7 +7,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="rounded-2xl overflow-hidden border transition-all group dark:bg-slate-900 dark:border-slate-800
+  <div class="min-w-0 w-full rounded-2xl overflow-hidden border transition-all group dark:bg-slate-900 dark:border-slate-800
              dark:hover:border-indigo-500/40 bg-[#0B2B26] border-[#1A4A42] hover:border-[#00F0A0]/40">
 
     <!-- Thumbnail-->
